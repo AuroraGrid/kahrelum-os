@@ -8,12 +8,12 @@
     "results": "https://polling-desk.com/results.csv"
   },
   "sourceSha256": {
-    "houseCsv": "c509286ccf2b5b3f4cc8bcbb2450fc3a73822b6789cbb16507d5888244cc2ca5",
-    "resultsCsv": "a45444f54c0a4bfe1f1d6070724355ff2ddf8cd8946d8f37ea551ef0c86deb51"
+    "houseCsv": "1ade794b43c81f8f4334b16ab636a4f8449886d3c79fd92e0b0d1d874dc564e8",
+    "resultsCsv": "6dba08b98cf49ec93e59703feb7ce64eee399a35df792ad73cc0b75dcfba98fb"
   },
-  "sourceLatestResultUpdatedUtc": "2026-11-28T09:30:17Z",
-  "retrievalUtc": "2026-11-28T14:06:58.390194Z",
-  "publishedAsOf": "Snapshot captured on 2026-11-28 (UTC). Each non-House race includes its per-race source timestamp. Earlier race calls are not official state certifications.",
+  "sourceLatestResultUpdatedUtc": "2026-12-04T05:49:57Z",
+  "retrievalUtc": "2026-12-04T08:23:14.019608Z",
+  "publishedAsOf": "Snapshot captured on 2026-12-04 (UTC). Each non-House race includes its per-race source timestamp. Earlier race calls are not official state certifications.",
   "resultStatus": "UNOFFICIAL_CALLS_AND_COUNTS_NOT_CERTIFIED",
   "verificationPolicy": {
     "reportedLeadersAreWinners": false,
@@ -23,11 +23,11 @@
   },
   "summary": {
     "house": {
-      "called": 432,
-      "counting": 3,
+      "called": 433,
+      "counting": 2,
       "calledByParty": {
         "REP": 173,
-        "DEM": 259
+        "DEM": 260
       }
     },
     "senate": {
@@ -3639,7 +3639,7 @@
       "id": "MN-01",
       "state": "MN",
       "office": "house",
-      "status": "COUNTING",
+      "status": "CALLED",
       "winnerOrLeader": "Jake Johnson",
       "party": "DEM",
       "votes": {
