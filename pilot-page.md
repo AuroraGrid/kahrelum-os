@@ -23,7 +23,7 @@ One agreed workflow, up to ten authorized, appropriately de-identified historica
 The $750 Fit Check fee is fully credited toward a $2,500 Founding Pilot begun within 14 days.
 
 ## Inquiries and permitted inputs
-The public form prepares an email for the visitor to review and send. It does not automatically transmit or store the inquiry or provide direct payment checkout. Contact: mailto:hasan@kahrelum.com. Confirm supplier eligibility, processing location, permission and data handling before providing any case material. Do not send protected personal information, passwords, private customer records, credentials or confidential prompts in a public inquiry.
+The public page offers a direct, preaddressed email link as a low-friction option and a more detailed email-draft form. Both require the buyer to review and press Send; neither automatically transmits or stores the inquiry. A verified server-side lead receiver is not deployed, and the page does not provide direct payment checkout. Contact: mailto:hasan@kahrelum.com. Confirm supplier eligibility, processing location, permission and data handling before providing any case material. Do not send protected personal information, passwords, private customer records, credentials or confidential prompts in a public inquiry.
 
 Synthetic samples: https://kahrelum.com/demo, https://kahrelum.com/opticodds-market-integrity, https://kahrelum.com/ai-intelligence-evaluation-2026.
 

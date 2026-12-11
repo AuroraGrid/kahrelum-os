@@ -20,7 +20,7 @@ All work is operator-assisted; no production or live third-party testing.
 
 ## Buying and data-handling path
 
-1. Outline the workflow, decision problem and preferred package using the short no-confidential-data inquiry at https://kahrelum.com/pilot#request (it prepares an email in the buyer's mail app; it does not automatically submit or store data).
+1. Outline the workflow, decision problem and preferred package using either the one-click direct email link or the short no-confidential-data email-draft inquiry at https://kahrelum.com/pilot#request. Both require the buyer to review and press Send in an email app; neither automatically submits or stores data. A verified server-side lead receiver is not yet deployed.
 2. KAHRELUM aims to respond within one business day, a target not a guaranteed SLA. Confirm the authorized buyer, jurisdiction/vendor eligibility, usable case inputs, handling approval and success criteria. Never send credentials, sensitive cases, or proprietary material via the public inquiry.
 3. Both sides agree scope and permitted input set in writing, followed by an invoice/payment instruction. There is no on-site checkout. Execution starts only after payment clears and approved inputs arrive.
 4. Deliver the bounded review and record limitations, including negative and indeterminate outcomes. Five or ten cases do not establish a statistical error rate.
