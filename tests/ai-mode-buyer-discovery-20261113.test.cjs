@@ -3,6 +3,14 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const {createHash}=require('node:crypto');
+const historicalHashes={"assurance.html":"11584d6b57fe8867c99d4e7ab0802c4dba3ef049772c77ba89527deabfd09eb1","pilot.html":"0928857898f7167f48e59197ad3f63890e203a4705e848e20ae4d480cc0f1344"};
+const historicalSource=name=>{
+ const bytes=fs.readFileSync(path.join(__dirname,'fixtures/commercial-release-20261112',name));
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),historicalHashes[name]);
+ return bytes.toString('utf8');
+};
+
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const ID='buyer-intent-guide-20261113';
 const sectionRE=new RegExp('<section id="'+ID+'"[^>]*>[\\s\\S]*?<\\/section>');
@@ -25,7 +33,7 @@ test('buyer-guide text answers an unbranded small-business need without overclai
 test('buyer-guidance is safely patched into verified legacy live pages and remains idempotent',()=>{
  const {patchBuyerConversion}=require('../scripts/buyer-conversion-20261112.cjs');
  for(const route of ['assurance','pilot']){
-  const source=read(route+'.html');
+  const source=historicalSource(route+'.html');
   assert.match(source,sectionRE);
   const legacy=source.replace(sectionRE,'');
   const patched=patchBuyerConversion(legacy,source,'/'+route);

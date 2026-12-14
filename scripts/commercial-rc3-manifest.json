@@ -1,0 +1,78 @@
+{
+  "schema": "KAHRELUM_COMMERCIAL_RC3_V1",
+  "site": "kahrelum-public-hosting",
+  "scope": [
+    {
+      "path": "/pricing.html",
+      "route": "/pricing",
+      "baseSha256": "e2813328c1df2e0042d7be634773a1b989e05066328d67a3c9888be51d67dfa6",
+      "candidateSha256": "40324c555db7d7b39775f55f909a9e0d9ac735b6d68b027caf20a473849937b2"
+    },
+    {
+      "path": "/about.html",
+      "route": "/about",
+      "baseSha256": "e0294ef7bdfba171901cef793d48e55e805d0a186d6cd9b708c9fb495dfb39dc",
+      "candidateSha256": "2f02b51061de91278b35545298ad1907b1b363d314f764ac73824947dfef5c46"
+    },
+    {
+      "path": "/faq.html",
+      "route": "/faq",
+      "baseSha256": "0380a3cef6300495ac165ab9cdb5abbc349a43af4f52c2fbd4d4306ccfa85ce3",
+      "candidateSha256": "cc354350e0c09ff9195ee0730e2d62c6f89a357e702870a9d645ca99a0e3efd5"
+    },
+    {
+      "path": "/contact-policy.html",
+      "route": "/contact-policy",
+      "baseSha256": "f2e0082feb66fab5be827117fa3e0f5a28f84cdba1b30e609aeb86c989af77ea",
+      "candidateSha256": "7e41eda56fc2dc728f7989e974460765f89f6bfc605494d52ae7ecc04160b494"
+    },
+    {
+      "path": "/sports/brief-2026-12-14.html",
+      "route": "/sports/brief-2026-12-14",
+      "baseSha256": null,
+      "candidateSha256": "689f58c69985b7705361eb41fd3788066b8a99f45ca8c6bc5328768ac1ca196b"
+    },
+    {
+      "path": "/sports/brief-2026-12-14.md",
+      "route": "/sports/brief-2026-12-14.md",
+      "baseSha256": null,
+      "candidateSha256": "86b888ad8c098f7802efd3ec09d6906f4bdb23226c814eb91e5d28b56a6ee4a6"
+    },
+    {
+      "path": "/sports.html",
+      "route": "/sports",
+      "baseSha256": "34a30f1ae1f77fee8d34a4488ffb70fe7d9f20cfb23a70dde7c7135b3147882e",
+      "candidateSha256": "5d509c64930469083d69051607d42729ba3f8a538cc055198878f20a18de6aa6"
+    },
+    {
+      "path": "/ai-discovery/sports.md",
+      "route": "/ai-discovery/sports.md",
+      "baseSha256": "561e360ed0f7e0da4a6eda33f0df1421cdddc2e7982d3d7e0e2fd7bf5f09f4c8",
+      "candidateSha256": "dce3061dc6522fe4b5bb3dedd18dd1bc04a827e6b08c0f471bb6db63d35454ee"
+    },
+    {
+      "path": "/enterprise-ai-evaluation.html",
+      "route": "/enterprise-ai-evaluation",
+      "baseSha256": "84440d10a5cb3c569d192b8e285dc98a7ef771a59f83a1e188332c2f38827243",
+      "candidateSha256": "216e5c700d4a013adcda82813db7ee5eae11e98153ad2396f5d044da56a426c5"
+    },
+    {
+      "path": "/decision-assurance-samples.html",
+      "route": "/decision-assurance-samples",
+      "baseSha256": "09ab9a80c1a4cbde6ae8e0c86032a66ae3d1eb77d1b429f882cad47f010a756d",
+      "candidateSha256": "016ad914a36df12cb50e19fd3e242f1697ff75c25687963b6f14500b7529381a"
+    },
+    {
+      "path": "/investigations/ca-001.html",
+      "route": "/investigations/ca-001",
+      "baseSha256": "b31b1a4c29e9d058cacbc8b802d429c5faf40e1dcba3df33680cd11d8260c509",
+      "candidateSha256": "7f1428f79ce4b692bc7923dff873f5f8fb2c27e92e88264c1400e03022dba6bc"
+    },
+    {
+      "path": "/investigations/anthropic-lobbying-chip-policy.html",
+      "route": "/investigations/anthropic-lobbying-chip-policy",
+      "baseSha256": "1cee32c4e1a3b3e49a8ae71e3c9f6109cf25914c9e5a6e8d52ed5dd0dc904235",
+      "candidateSha256": "cf3babc733c171472846a981325a65c324aa88ca899ad3bd64b932d778b9b645"
+    }
+  ]
+}
