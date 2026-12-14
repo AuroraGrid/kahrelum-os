@@ -31,3 +31,8 @@ This is a dated AI-readable summary of a separately governed HTML record. It is 
 - [Evidence terminology](https://kahrelum.com/ai-discovery/glossary.md)
 - [Agent reading instructions](https://kahrelum.com/AGENTS.md)
 - [Public repository](https://github.com/AuroraGrid/kahrelum-os)
+
+
+## Latest verified briefing
+
+- [December 14 sports intelligence briefing](https://kahrelum.com/sports/brief-2026-12-14.md) (source cutoff 2026-12-14T22:20:00Z; historical records unchanged).

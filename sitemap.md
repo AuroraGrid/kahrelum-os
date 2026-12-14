@@ -11,6 +11,8 @@ This public directory groups existing website pages. Research status and timesta
 
 ## Commercial
 
+- [AI decision audit pricing](https://kahrelum.com/pricing) · [Markdown](https://kahrelum.com/pricing.md)
+
 - [Historical AI Decision Review — KAHRELUM Pilot](https://kahrelum.com/pilot)
 - [KAHRELUM Worked Example — Synthetic, Prerecorded](https://kahrelum.com/demo)
 - [Synthetic Sample Deliverable — KAHRELUM Prospective Evaluation Pilot](https://kahrelum.com/sample)
@@ -129,3 +131,19 @@ These are navigation and terminology documents rather than new historical eviden
 - [Malik Beasley federal sentencing forecast, prospective 2026-11-12](https://kahrelum.com/insights/malik-beasley-sentencing-2026): 62% subjective probability of at least 12 months, original source custody, court settlement rules, status OPEN/UNSCORED.
 
 - [MQA-001: The $42 Morgan-Dollar Quote](https://kahrelum.com/insights/morgan-dollar-quote) — synthetic decision-control demonstration.
+
+## KAHRELUM Labs
+
+- [Public research](https://kahrelum.com/lab): source-linked investigations, forecasts and sports research.
+
+
+## Company, buyer answers and publication feed
+
+- [Company About](https://kahrelum.com/about)
+- [Founder](https://kahrelum.com/hasan)
+- [Pricing](https://kahrelum.com/pilot)
+- [Buyer FAQ](https://kahrelum.com/faq)
+- [Contact](https://kahrelum.com/connect)
+- [Inquiry privacy](https://kahrelum.com/contact-policy)
+- [Research and insights](https://kahrelum.com/insights)
+- [Research RSS](https://kahrelum.com/rss.xml)

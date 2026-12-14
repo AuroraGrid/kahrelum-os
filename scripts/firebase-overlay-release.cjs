@@ -5,6 +5,7 @@ const childProcess = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const util = require('util');
+const rc3 = require('./commercial-rc3.cjs');
 const { gzipPinned, matchesPublishedGzipHash } = require('./firebase-gzip-custody.cjs');
 const { Readable } = require('stream');
 const { PAGE_PATCHES, MODIFIED_ROUTES, patchLivePage, setSitemapLastmod } = require(path.join(__dirname, 'commercial-readiness.cjs'));
@@ -178,6 +179,7 @@ const REQUIRED_REWRITES = {
 };
 const DIVISION_ROUTES = ['/assurance', '/investigations', '/forecasting', '/digital-id', '/one', '/os'];
 const RELEASE_PROFILES = {
+  [rc3.PROFILE]: { overlayFiles: [], sitemapRoutes: [], includeHomepage: false },
   'ga4-consent': { overlayFiles: ['site-shell.js'], sitemapRoutes: [], includeHomepage: false },
   'anthropic-lobbying': {
     overlayFiles: ['investigations/anthropic-lobbying-chip-policy.html'],
@@ -1122,10 +1124,21 @@ function readRepositoryBytes(name) {
   return Buffer.from(source.toString('utf8').replace(/\r?\n/g, '\r\n'), 'utf8');
 }
 
-async function buildOverlay(live, profileName) {
+async function readRc3Public(origin, route) {
+  const url = new URL(route, origin);
+  url.searchParams.set('kahrelum_release_readback', crypto.randomUUID());
+  const response = await fetch(url, {
+    redirect: 'manual', headers: { 'Cache-Control': 'no-cache' },
+    signal: AbortSignal.timeout(15000),
+  });
+  return {status: response.status, bytes: Buffer.from(await response.arrayBuffer())};
+}
+
+async function buildOverlay(live, profileName, readPublic = route => readRc3Public(DOMAIN, route)) {
   assertHostingConfig(live.config);
   const profile = RELEASE_PROFILES[profileName];
   if (!profile) fail(`Unknown release profile: ${profileName}`);
+  if (profileName === rc3.PROFILE) return rc3.buildRc3(ROOT, live, readPublic);
   const desired = { ...live.fileMap };
   const blobs = {};
   if (profileName === 'indexnow-key') {
@@ -1724,6 +1737,12 @@ function extractCanonical(html) {
 }
 
 async function verifySurface(origin, expectedApiHashes, profileName = 'full') {
+  if (profileName === rc3.PROFILE) {
+    const routes = await rc3.verifyRc3(origin, readRc3Public, ROOT);
+    const apiHashes = await captureApiHashes(origin);
+    if (!util.isDeepStrictEqual(apiHashes, expectedApiHashes)) fail('RC3 changed an existing API body.');
+    return { origin, routes, apiHashes };
+  }
   const checks = [];
   if (profileName === 'mqa001-review') {
     const route = '/insights/morgan-dollar-quote';
@@ -2438,6 +2457,7 @@ function updateHostingVersion(hosting, versionId, version) {
 
 async function createPreview(hosting, client, live, overlay, profileName, sourceState) {
   if (!overlay.changedPaths.length) fail('The overlay is already identical to production; no preview release is needed.');
+  const rollback = profileName === rc3.PROFILE ? await readRc3Rollback(client, live) : null;
   const channelId = `${CHANNEL_PREFIX}-${stableMapHash(overlay.desired).slice(0, 12)}`;
   const versionName = canonicalVersionName(await createHostingVersion(hosting, {
     config: overlay.expectedConfig || live.config,
@@ -2476,6 +2496,7 @@ async function createPreview(hosting, client, live, overlay, profileName, source
     createdAt: new Date().toISOString(),
     site: SITE,
     releaseProfile: profileName,
+    ...(rollback ? { ...rollback, rc3BaseMapHash: overlay.baseMapHash } : {}),
     sourceCommit: sourceState.commit,
     baseVersion: live.version.name,
     baseConfig: live.config,
@@ -2495,7 +2516,12 @@ async function createPreview(hosting, client, live, overlay, profileName, source
   return receipt;
 }
 
-async function promotePreview(hosting, client, live) {
+async function readRc3Rollback(client, live) {
+  return rc3.checkRollback(live, async name => (await client.get('/' + name)).body,
+    name => listVersionFiles(client, name));
+}
+
+async function promotePreview(hosting, client, live, profileName, sourceState) {
   if (!fs.existsSync(PREVIEW_RECEIPT)) fail('No verified preview receipt exists. Run -Preview first.');
   const receipt = JSON.parse(fs.readFileSync(PREVIEW_RECEIPT, 'utf8'));
   if (live.version.name !== receipt.baseVersion) {
@@ -2505,8 +2531,29 @@ async function promotePreview(hosting, client, live) {
   if (stableMapHash(receipt.desiredFiles) !== receipt.desiredMapHash) fail('Preview receipt file map is not internally consistent.');
   if (sha256(Buffer.from(JSON.stringify(receipt.expectedConfig))) !== receipt.expectedConfigHash) fail('Approved Hosting configuration hash changed after preview.');
 
+  let rollback;
+  if (receipt.releaseProfile === rc3.PROFILE || profileName === rc3.PROFILE ||
+      Object.hasOwn(receipt, 'rc3BaseMapHash')) {
+    const overlay = await buildOverlay(live, rc3.PROFILE);
+    rc3.assertPromotionBinding(receipt, live, overlay, sourceState, profileName,
+      process.env.KAHRELUM_RC3_APPROVED_PREVIEW_VERSION);
+    rollback = await readRc3Rollback(client, live);
+    if (rollback.rollbackVersion !== receipt.rollbackVersion || rollback.rollbackMapHash !== receipt.rollbackMapHash) {
+      fail('RC3 preview rollback receipt differs from current verified base.');
+    }
+  }
   const preview = await hosting.getChannel('-', SITE, receipt.previewChannel);
   if (preview?.release?.version?.name !== receipt.previewVersion) fail('Preview channel no longer points to the verified version.');
+  if (rollback) {
+    if (canonicalVersionName(receipt.previewVersion, live.version.name) !== receipt.previewVersion) fail('RC3 preview version is not a canonical project resource.');
+    if (preview.url !== receipt.previewUrl || preview.release.version.status !== 'FINALIZED') fail('RC3 preview origin or status differs.');
+    const files = await listVersionFiles(client, receipt.previewVersion);
+    if (files.length !== Object.keys(receipt.desiredFiles).length ||
+        !util.isDeepStrictEqual(Object.fromEntries(files.map(x => [x.path,x.hash])), receipt.desiredFiles) ||
+        !util.isDeepStrictEqual(normalizeConfig(preview.release.version.config), receipt.expectedConfig)) {
+      fail('RC3 preview inventory or configuration differs from reviewed receipt.');
+    }
+  }
   await verifySurface(receipt.previewUrl, receipt.expectedApiHashes, receipt.releaseProfile || 'full');
 
   const finalLiveCheck = await hosting.getChannel('-', SITE, 'live');
@@ -2524,6 +2571,7 @@ async function promotePreview(hosting, client, live) {
   const verification = await verifySurface(DOMAIN, receipt.expectedApiHashes, receipt.releaseProfile || 'full');
   const productionReceipt = {
     promotedAt: new Date().toISOString(),
+    ...(rollback || {}),
     release: release.name,
     version: released.release.version.name,
     fileCount: releasedFiles.length,
@@ -2546,26 +2594,29 @@ async function promotePreview(hosting, client, live) {
 }
 
 async function main() {
+  if (require.main !== module) return;
   const mode = process.argv[2] || '--plan';
   if (!['--plan', '--preview', '--promote'].includes(mode)) fail(`Unknown mode: ${mode}`);
   const profileFlag = process.argv.indexOf('--profile');
   const profileName = profileFlag === -1 ? 'full' : process.argv[profileFlag + 1];
   if (!profileName || !RELEASE_PROFILES[profileName]) fail(`Unknown or missing release profile: ${profileName || '(missing)'}`);
   const sourceState = readSourceState();
-  if (mode === '--preview' && !sourceState.clean) fail('Preview requires a clean Git working tree so the deployed bytes have an exact commit identity.');
+  if ((mode === '--preview' || profileName === rc3.PROFILE) && !sourceState.clean) fail('Preview requires a clean Git working tree so the deployed bytes have an exact commit identity.');
   const { firebase, hosting, Client, hostingApiOrigin } = requireFirebaseTools();
   await firebase.projects.list({ json: true, nonInteractive: true });
   const client = new Client({ urlPrefix: hostingApiOrigin(), apiVersion: 'v1beta1', auth: true });
   const live = await readLiveState(hosting, client);
 
   if (mode === '--promote') {
-    console.log(JSON.stringify(await promotePreview(hosting, client, live), null, 2));
+    console.log(JSON.stringify(await promotePreview(hosting, client, live, profileName, sourceState), null, 2));
     return;
   }
 
   const overlay = await buildOverlay(live, profileName);
+  const rollback = profileName === rc3.PROFILE && mode === '--plan' ? await readRc3Rollback(client, live) : null;
   const summary = {
     mode: mode.slice(2).toUpperCase(),
+    ...(rollback || {}),
     site: SITE,
     releaseProfile: profileName,
     sourceCommit: sourceState.commit,
@@ -2585,6 +2636,8 @@ async function main() {
   const receipt = await createPreview(hosting, client, live, overlay, profileName, sourceState);
   console.log(JSON.stringify({ ...summary, previewUrl: receipt.previewUrl, previewVersion: receipt.previewVersion }, null, 2));
 }
+
+if (typeof module !== 'undefined') module.exports = { buildOverlay };
 
 main().catch((error) => {
   console.error(error.message);

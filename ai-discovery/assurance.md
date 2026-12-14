@@ -26,6 +26,8 @@ Statements reflect the named public page and its original dated source records. 
 
 ## Sitemap
 
+- [AI decision audit pricing](https://kahrelum.com/pricing) · [Markdown](https://kahrelum.com/pricing.md)
+
 - [Canonical public page](https://kahrelum.com/assurance)
 - [Public research and sources](https://github.com/AuroraGrid/kahrelum-os)
 - [Public source directory](https://kahrelum.com/sitemap.md)
