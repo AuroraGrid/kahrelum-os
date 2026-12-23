@@ -1,4 +1,11 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "fix/enterprise-first-buyer-conversion-20261211": false,
+      "review/rc51-source-reconciliation-20261214": false,
+      "main": false
+    }
+  },
   "cleanUrls": true,
   "rewrites": [
     {
