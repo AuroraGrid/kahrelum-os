@@ -41,3 +41,17 @@ test('publisher exposes isolated buyer-discovery profile with fail-closed path g
  assert.match(read('scripts/deploy-unified-firebase.ps1'),/"buyer-discovery"/);
  for(const f of ['sitemap.md','AGENTS.md','llms-full.txt','index.md','pilot-page.md']) assert.ok(read(f).length>120,f);
 });
+
+test('exact reviewed direct /sample flow is preserved; drift still fails closed',()=>{
+ const {patchBuyerPage}=require('../scripts/buyer-discovery.cjs');
+ const source=read('pilot.html'), after=patchBuyerPage('/pilot',source);
+ assert.equal(after.split('<body>')[1],source.split('<body>')[1]);
+ assert.equal(patchBuyerPage('/pilot',after),after);
+ for(const changed of [
+   source.replace('Email KAHRELUM directly (review and press Send)','Auto-submit now'),
+   source.replace('mailto:hasan@kahrelum.com?subject=KAHRELUM%20Fit%20Check%20inquiry','mailto:wrong@example.invalid?subject=KAHRELUM%20Fit%20Check%20inquiry'),
+   source.replace('Inspect the three-case synthetic retrospective report</a>','Inspect changed sample</a>'),
+   source.replace('id="pilotInquiry"','id="pilotDifferent"'),
+   source.replace('</main>','<a class="secondary" href="/sample">Inspect the three-case synthetic retrospective report</a></main>')
+ ]) assert.throws(()=>patchBuyerPage('/pilot',changed),/refusing speculative patch/);
+});
