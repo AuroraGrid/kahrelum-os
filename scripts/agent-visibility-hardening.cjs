@@ -45,7 +45,8 @@ function enhanceAgentVisibility(live,source,route){
   if(!schema)throw Error('Required source homepage schema missing');
   const graph=JSON.parse(schema[1]);
   if(graph['@context']!=='https://schema.org'||graph['@type']!=='WebPage'||
-     graph.url!==url||graph.dateModified!=='2026-11-12'||
+     graph.url!==url||!(graph.dateModified==='2026-11-12'||
+      (graph.dateModified==='2026-12-09'&&require('node:crypto').createHash('sha256').update(schema[1]).digest('hex')==='0ccabab0bc4c05ab2d913fe2726ac4ba542e29a9f10a8279997add07bf2b1826'))||
      JSON.stringify(graph).includes('LocalBusiness'))throw Error('Unsupported homepage schema');
   const tags=[
     schema[0],
