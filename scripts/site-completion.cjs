@@ -129,7 +129,8 @@ function patchCompletionPage(live,source,route){
    if(existingEnd<0||out.slice(existingAt,existingEnd+4)!==publicationSnippet)throw Error('Conflicting live Intelligence publication link');
   }else{
    if(out.split(recentMarker).length!==2)throw Error('Missing unique Insights published-section anchor');
-   out=out.replace(recentMarker,publicationSnippet+String.fromCharCode(10)+recentMarker);
+   const lineBreak=source.slice(publicationEnd+4).match(/^\r?\n/)?.[0];
+   out=out.replace(recentMarker,publicationSnippet+(lineBreak??String.fromCharCode(10))+recentMarker);
   }
 
 

@@ -86,10 +86,10 @@ test('all 13 public Markdown canonical mirrors have complete honest dated frontm
  ].map(x=>'ai-discovery/'+x+'.md')];
  assert.equal(docs.length,13);
  for(const doc of docs){
-  const body=read(doc),front=body.match(/^---\n([\s\S]*?)\n---\n/)?.[1];
+  const body=read(doc).replace(/\r\n/g,'\n'),front=body.match(/^---\n([\s\S]*?)\n---\n/)?.[1];
   assert.ok(front,doc+' missing YAML frontmatter');
   for(const field of ['title','canonical','description','last_updated'])assert.match(front,new RegExp('^'+field+':\\s*".+"','m'),doc+' missing '+field);
-  assert.match(front,/last_updated: "2026-11-12"/);
+  assert.match(front,doc==='index.md'?/^last_updated: "2026-12-09"$/m:/^last_updated: "2026-11-12"$/m);
   assert.match(body,/## Sitemap/);
  }
  const pub=read('scripts/firebase-overlay-release.cjs');
@@ -191,7 +191,9 @@ test('Insights safely publishes its Intelligence subscription discovery link wit
  const snippet=source.slice(start,end+4);
  assert.ok(snippet.includes('href="/intelligence"'),'link must stay on owned site');
  assert.ok(snippet.includes('Substack'),'publisher provider must be transparent');
- const live=source.replace(snippet+'\n','');
+ const sep=source.slice(end+4).match(/^\r?\n/)?.[0];
+ assert.ok(sep,'publication divider is a single source-authorized newline');
+ const live=source.slice(0,start)+source.slice(end+4+sep.length);
  assert.notEqual(live,source,'fixture starts with missing link');
  const result=patchCompletionPage(live,source,'/insights');
  assert.equal(result,source,'patch inserts only one exact reviewed paragraph');

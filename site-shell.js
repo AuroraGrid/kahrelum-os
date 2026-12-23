@@ -187,18 +187,25 @@
   }
   var box = document.createElement("aside");
   box.setAttribute("aria-label", "Analytics privacy choices");
-  box.style.cssText = "position:fixed;bottom:12px;left:12px;max-width:420px;padding:12px;background:#fff;color:#111;border:1px solid #777;z-index:9999;font:14px sans-serif";
-  function render() {
+  box.id = "analytics-preferences";
+  box.style.cssText = "position:static;box-sizing:border-box;max-width:72rem;margin:.75rem auto 1.25rem;padding:0 1rem;color:inherit;font:inherit;overflow-wrap:anywhere";
+  function control(label) {
+    var button = document.createElement("button"); button.type = "button"; button.textContent = label;
+    button.style.cssText = "min-height:36px;margin:.25rem .5rem .25rem 0;padding:.38rem .65rem;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;text-align:left";
+    return button;
+  }
+  function focusControl(node) { if (node && node.focus) node.focus(); }
+  function render(moveFocus) {
     box.replaceChildren();
     if (choice) {
-      var settings = document.createElement("button"); settings.textContent = "Analytics preferences";
-      settings.onclick = function () { choice = ""; render(); }; box.appendChild(settings); return;
+      var settings = control("Analytics preferences");
+      settings.onclick = function () { choice = ""; render(true); }; box.appendChild(settings); if (moveFocus) focusControl(settings); return;
     }
     var text = document.createElement("p");
     text.textContent = "Allow optional Google Analytics cookies to measure page visits, referral sites and service/contact clicks? Google receives browser and connection data. No form contents or email addresses are sent. You can decline or withdraw at any time.";
     box.appendChild(text);
     ["Allow analytics", "Decline analytics"].forEach(function (label, index) {
-      var button = document.createElement("button"); button.textContent = label;
+      var button = control(label);
       button.onclick = function () {
         choice = index === 0 ? "yes" : "no";
         try { localStorage.setItem(key, choice); } catch (_) {}
@@ -211,8 +218,8 @@
           });
           location.reload();
         }
-        render();
-      }; box.appendChild(button);
+        render(true);
+      }; box.appendChild(button); if (moveFocus && index === 0) focusControl(button);
     });
   }
   render(); document.body.appendChild(box);

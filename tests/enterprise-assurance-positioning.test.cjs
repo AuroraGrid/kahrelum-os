@@ -6,12 +6,23 @@ const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 
 test('commercial homepage leads with evidence-to-decision assurance and keeps fixed-scope offers', () => {
+  const legacy = read('tests/fixtures/commercial-release-20261112/index.html');
+  assert.equal(require('node:crypto').createHash('sha256').update(legacy).digest('hex'), '8c1870555cc967e03570a7cf0874de1d3d0e94dee43f0c04909fb67d05e0f97e');
+  assert.match(legacy, /Your AI made a decision\. Can the evidence defend it\?/);
+  assert.match(legacy, /href="\/decision-assurance-samples"/);
+  assert.match(legacy, /US\$750/);
+  assert.match(legacy, /US\$2,500/);
+  assert.match(legacy, /v2\.3\.4 FINAL/);
+  assert.match(legacy, /no production (?:or live third-party )?(?:system )?access|not a certification/i);
   const home = read('index.html');
-  assert.match(home, /Your AI made a decision\. Can the evidence defend it\?/);
+  assert.match(home, /<h1>Independent AI decision audits for enterprises\.<\/h1>/);
   assert.match(home, /href="\/decision-assurance-samples"/);
-  assert.match(home, /US\$750/);
-  assert.match(home, /US\$2,500/);
-  assert.match(home, /v2\.3\.4 FINAL/);
+  assert.match(home, /href="\/pilot#request">Request a Fit Check<\/a>/);
+  assert.match(home, /href="\/sample#fit-check-example">View a Sample Audit<\/a>/);
+  assert.match(home, /id="commercial-packages"[\s\S]*\$750[\s\S]*\$2,500/);
+  assert.match(home, /exactly three authorized[\s\S]*up to ten authorized/i);
+  assert.match(home, /Full \$750 credit toward a Founding Pilot commenced within 14 days/);
+  assert.match(home, /Synthetic example · No customer data or results/);
   assert.match(home, /no production (?:or live third-party )?(?:system )?access|not a certification/i);
 });
 

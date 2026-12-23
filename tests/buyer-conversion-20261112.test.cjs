@@ -7,10 +7,11 @@ const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
 
 test('assurance shows relevant buyer-intent information without fictional cases',()=>{
  const html=read('assurance.html');
- assert.match(html,/<title>AI Agent Decision Audits &amp; Assurance \| KAHRELUM<\/title>/);
+ assert.match(html,/<title>AI Decision Audit Service \| KAHRELUM<\/title>/);
  const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1]||'';
  assert.ok(description.length>=110&&description.length<=165,description.length);
- assert.match(description,/historical AI agent decisions/i);
+ assert.equal(description,'Independent AI decision audit service for historical decisions: what the evidence and authority supported, what was missing, and what to review next.');
+ assert.match(html,/<h1>Independent AI decision audit service<\/h1>/);
  assert.match(html,/<section id="example-decision-audits"/);
  assert.match(html,/Illustrative scenarios only; not customer cases or verified defects/i);
  for(const term of ['Approval gate','Escalation rule','Source cutoff','/demo','/pilot#request']){

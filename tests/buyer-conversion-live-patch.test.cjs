@@ -2,10 +2,18 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
+const {createHash}=require('node:crypto');
+const historicalHashes={"assurance.html":"11584d6b57fe8867c99d4e7ab0802c4dba3ef049772c77ba89527deabfd09eb1","pilot.html":"0928857898f7167f48e59197ad3f63890e203a4705e848e20ae4d480cc0f1344"};
+const historicalSource=name=>{
+ const bytes=fs.readFileSync(path.join(__dirname,'fixtures/commercial-release-20261112',name));
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),historicalHashes[name]);
+ return bytes.toString('utf8');
+};
+
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 
 function historicalFixture(route){
- let html=read(route==='assurance'?'assurance.html':'pilot.html');
+ let html=historicalSource(route+'.html');
  if(route==='assurance'){
    html=html.replace('AI Agent Decision Audits &amp; Assurance | KAHRELUM','AI &amp; Agent Assurance | KAHRELUM');
    html=html.replaceAll('Independent audits of historical AI agent decisions: check evidence, approval and escalation rules. $750 Fit Check for three authorized cases; no production access.','Independent historical AI decision, agent risk, evidence and authority audits.');
@@ -22,7 +30,7 @@ function historicalFixture(route){
 test('live-only conversion update is source-truthful and repeatable for both routes',()=>{
  const {patchBuyerConversion}=require('../scripts/buyer-conversion-20261112.cjs');
  for(const route of ['assurance','pilot']){
-   const source=read(route+'.html'),historical=historicalFixture(route);
+   const source=historicalSource(route+'.html'),historical=historicalFixture(route);
    const patched=patchBuyerConversion(historical,source,'/'+route);
    assert.equal(patchBuyerConversion(patched,source,'/'+route),patched);
    assert.match(patched,new RegExp('id="'+(route==='pilot'?'fit-check-process':'example-decision-audits')+'"'));
@@ -38,7 +46,7 @@ test('live-only conversion update is source-truthful and repeatable for both rou
 test('source surgical patch preserves unrelated original body and synthetic disclosures',()=>{
  const {patchBuyerConversion}=require('../scripts/buyer-conversion-20261112.cjs');
  for(const route of ['assurance','pilot']){
-   const source=read(route+'.html'), historical=historicalFixture(route);
+   const source=historicalSource(route+'.html'), historical=historicalFixture(route);
    const page=historical.replace('<main','<p id="test-preserved">Original live source evidence survives untouched.</p><main');
    const patched=patchBuyerConversion(page,source,'/'+route);
    assert.ok(patched.includes('<p id="test-preserved">Original live source evidence survives untouched.</p>'));
@@ -48,7 +56,7 @@ test('source surgical patch preserves unrelated original body and synthetic disc
 
 test('malformed source, changed canonical, unsupported title or conflicting existing section block promotion',()=>{
  const {patchBuyerConversion}=require('../scripts/buyer-conversion-20261112.cjs');
- const source=read('assurance.html'),old=historicalFixture('assurance');
+ const source=historicalSource('assurance.html'),old=historicalFixture('assurance');
  assert.throws(()=>patchBuyerConversion(old.replace('https://kahrelum.com/assurance','https://example.com/assurance'),source,'/assurance'),/canonical/i);
  assert.throws(()=>patchBuyerConversion(old.replace('<title>AI &amp; Agent Assurance | KAHRELUM</title>','<title>Unexpected</title>'),source,'/assurance'),/title/i);
  assert.throws(()=>patchBuyerConversion(old.replace('<section><p class="eyebrow">Buying & data handling','<section id="example-decision-audits"><h2>Conflicting third-party text</h2></section><section><p class="eyebrow">Buying & data handling'),source,'/assurance'),/conflict/i);

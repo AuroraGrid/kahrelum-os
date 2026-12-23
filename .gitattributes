@@ -9,3 +9,62 @@ research/nba-player-portraits/espn-sources-2026-10-31.json text eol=lf
 # so the original recorded SHA-256 is validated without rewriting the evidence.
 research/israel-2026-election/HEAD_TO_HEAD_LOCK_2026-10-28.json text eol=crlf
 research/israel-2026-election/BASELINE_LOCK_2026-10-26.md text eol=crlf
+
+# RC3 approved assets and hashed fixture bytes: no checkout line-ending conversion.
+/about.html -text
+/about.md -text
+/assets/kahrelum-wordmark.svg -text
+/assurance.html -text
+/connect.html -text
+/connect.md -text
+/contact-policy.html -text
+/contact-policy.md -text
+/faq.html -text
+/faq.md -text
+/hasan.html -text
+/hasan.md -text
+/index.html -text
+/index.md -text
+/insights.html -text
+/llms.txt -text
+/pilot.html -text
+/rss.xml -text
+/scripts/commercial-rc3-manifest.json -text
+/site-shell.js -text
+/sitemap.md -text
+/sitemap.xml -text
+/tests/fixtures/commercial-release-20261112/*.html -text
+
+# Exact checkout bytes of only the RC5.1 scoped assets
+/about.html -text
+/about.md -text
+/ai-discovery/assurance.md -text
+/assurance.html -text
+/connect.html -text
+/contact-policy.html -text
+/faq.html -text
+/hasan.html -text
+/hasan.md -text
+/index.html -text
+/index.md -text
+/insights.html -text
+/llms.txt -text
+/pilot-page.md -text
+/pilot.html -text
+/pricing.html -text
+/pricing.md -text
+/sitemap.md -text
+/sitemap.xml -text
+
+/pricing.html -text
+/about.html -text
+/faq.html -text
+/contact-policy.html -text
+/sports/brief-2026-12-14.html -text
+/sports/brief-2026-12-14.md -text
+/sports.html -text
+/ai-discovery/sports.md -text
+/enterprise-ai-evaluation.html -text
+/decision-assurance-samples.html -text
+/investigations/ca-001.html -text
+/investigations/anthropic-lobbying-chip-policy.html -text

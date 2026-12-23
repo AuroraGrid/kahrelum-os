@@ -29,7 +29,7 @@ test('Homepage and both commercial Markdown mirrors expose glossary and dated, h
  const home=read('index.html');
  assert.match(home,/href="\/ai-discovery\/glossary\.md"/);
  for(const name of ['index.md','pilot-page.md']){
-  const md=read(name);assert.match(md,/^---\n/);assert.match(md,/## Sitemap/);assert.match(md,/https:\/\/kahrelum\.com/);
+  const md=read(name).replace(/\r\n/g,'\n');assert.match(md,/^---\n/);assert.match(md,/## Sitemap/);assert.match(md,/https:\/\/kahrelum\.com/);
  }
  const guide=read('ai-discovery/glossary.md');
  for(const phrase of ['FACT','ALLEGATION','INFERENCE','FORECAST','UNKNOWN','NO FIT','FC1','C7','Source and verification boundaries','## Sitemap'])assert.ok(guide.includes(phrase),phrase);
@@ -97,4 +97,6 @@ test('live-baselined homepage receives source-backed crawler metadata without bo
  assert.equal(enhanceAgentVisibility(patched,source,'/'),patched,'Must be idempotent');
  const tainted=old.replace('<link rel="canonical" href="https://kahrelum.com/">','<link rel="canonical" href="https://wrong.example/">');
  assert.throws(()=>enhanceAgentVisibility(tainted,source,'/'),/canonical/i);
+ assert.throws(()=>enhanceAgentVisibility(old,source.replace('"dateModified":"2026-12-09"','"dateModified":"2026-12-10"'),'/'),/Unsupported homepage schema/);
+ assert.throws(()=>enhanceAgentVisibility(old,source.replace('"@id":"https://kahrelum.com/#page"','"@id":"https://kahrelum.com/#drift"'),'/'),/Unsupported homepage schema/);
 });

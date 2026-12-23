@@ -23,7 +23,7 @@ test('four public division pages expose truthful structured data and meaningful 
   assert.ok(!JSON.stringify(graph).includes('AggregateRating'));
   assert.ok(page.includes('<link rel="alternate" type="text/markdown" href="/'+mirror+'">'),file);
   assert.ok(page.includes('<link rel="describedby" href="/llms.txt">'),file);
-  const md=read(mirror);
+  const md=read(mirror).replace(/\r\n/g,'\n');
   assert.match(md,/^---\n(?:[^\n]+\n)+---\n/);
   assert.ok(md.includes('https://kahrelum.com'+route));
   assert.match(md,/## Source and verification boundaries/);

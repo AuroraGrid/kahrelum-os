@@ -75,15 +75,44 @@ test('isolated Firebase C7 release cannot replace U.S. results, APIs or other re
 });
 
 
-test('homepage Israel portfolio is closed without replacing unrelated live sections', () => {
-  const fragment = text('hosting/homepage-israel-c7.html');
-  const index = text('index.html');
-  const release = text('scripts/firebase-overlay-release.cjs');
+// Founder-approved Operation 99 route-specific accountability policy.
+function verifyC7Placement(fragment, index, release) {
   assert.match(fragment, /id="portfolio"/);
   assert.match(fragment, /C7 completed/);
   assert.match(fragment, /6 PASS/);
-  assert.match(index, /C7 completed/);
-  assert.doesNotMatch(index, /Case KAH-IL26-PROSPECTIVE-001 · live \/ unresolved/);
+  assert.match(fragment, /4 MISS/);
+  assert.match(fragment, /5,691,426 valid votes/);
+  assert.match(fragment, /120 seats/);
+  assert.match(fragment, /L1 20 seats, MAE 1\.4286, RMSE 2\.0702/);
+  assert.match(fragment, /25%.*50%.*75%/s);
+  assert.match(fragment, /not evaluable/);
+  assert.match(fragment, /after voting closed/);
+  assert.match(fragment, /not a pre-election forecast victory/);
+  assert.ok(fragment.includes(c7), 'immutable C7 record required');
+  assert.match(fragment, /href="\/israel-certified-2026"/);
+  assert.match(fragment, /Frozen C0 comparator/);
+  assert.match(fragment, /original stages preserved/);
+  assert.match(fragment, /PDF binary hashes.*outside verified custody/);
+  assert.match(index, /id="portfolio"[^>]*>\s*<a href="\/lab#portfolio"/);
+  for (const surface of [fragment,index]) {
+    assert.doesNotMatch(surface, /(?:Case KAH-IL26-PROSPECTIVE-001|Israel 2026(?: election)?|C7)[^<\n]{0,120}(?:live \/ unresolved|certification pending|C7 pending)/i);
+    assert.doesNotMatch(surface, /Case KAH-IL26-PROSPECTIVE-001[^<\n]{0,120}unresolved/i);
+  }
   assert.match(release, /replaceIsraelHomepagePortfolio/);
   assert.match(release, /homepage-israel-c7\.html/);
+}
+test('C7 source fragment and report preserve full accountability; commercial homepage retains Labs link without stale status', () => {
+  verifyC7Placement(text('hosting/homepage-israel-c7.html'), text('index.html'), text('scripts/firebase-overlay-release.cjs'));
+});
+test('C7 placement rejects missing evidence, outcome or calibration changes, broken link and stale claims', () => {
+  const f=text('hosting/homepage-israel-c7.html'), h=text('index.html'), r=text('scripts/firebase-overlay-release.cjs');
+  for (const [before,after] of [
+    ['6 PASS','7 PASS'], ['4 MISS','3 MISS'], ['5,691,426','5,691,427'],
+    ['RMSE 2.0702','RMSE 2.0000'], ['not evaluable','excellent'],
+    [c7,'https://example.invalid/untimestamped'], ['Frozen C0 comparator','deleted'],
+    ['href="/israel-certified-2026"','href="/wrong-report"'],
+    ['after voting closed','before voting closed']
+  ]) assert.throws(()=>verifyC7Placement(f.replaceAll(before,after),h,r),assert.AssertionError);
+  assert.throws(()=>verifyC7Placement(f,h.replace('/lab#portfolio','/wrong'),r),assert.AssertionError);
+  assert.throws(()=>verifyC7Placement(f,h+'<p>Case KAH-IL26-PROSPECTIVE-001 · live / unresolved</p>',r),assert.AssertionError);
 });
