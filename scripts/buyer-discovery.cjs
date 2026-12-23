@@ -64,8 +64,15 @@ function patchBuyerPage(route,html){
       '<a class="secondary" href="/opticodds-market-integrity">Market integrity demonstration</a>'+
       '<a class="secondary" href="/ai-intelligence-evaluation-2026">AI evaluation scorecard</a>'+
       '<a class="secondary" href="mailto:hasan@kahrelum.com?subject=KAHRELUM%20Fit%20Check%20Inquiry">Email a Fit Check inquiry</a>';
-   if(result.includes(oldLink)&&!result.includes('/opticodds-market-integrity'))result=result.replace(oldLink,newLinks);
-   else if(!result.includes(newLinks))throw new Error('Pilot CTA anchor changed; refusing speculative patch');
+   const reviewedSample='<a class="secondary" href="/sample">Inspect the three-case synthetic retrospective report</a>';
+   const reviewedDirect='">Email KAHRELUM directly (review and press Send)</a>. Or use the detailed email-draft form below. Neither option automatically transmits or stores an inquiry on this website.';
+   const reviewedMailPrefix='<a href="mailto:hasan@kahrelum.com?subject=KAHRELUM%20Fit%20Check%20inquiry&amp;body=Hello%20KAHRELUM%2C%0A%0AI%27d%20like%20to%20discuss%20a%20%24750%20Fit%20Check%20for%20one%20historical%20AI-assisted%20decision%20workflow.%0A%0AI%20will%20not%20include%20confidential%20records%20or%20credentials.';
+   const once=fragment=>result.split(fragment).length===2;
+   const count=fragment=>result.split(fragment).length-1;
+   // The reviewed #142 path is already complete; preserve it without old supplemental links.
+   if(once(reviewedSample)&&once(reviewedMailPrefix+reviewedDirect)&&once('id="pilotInquiry"')&&!result.includes(oldLink))return result;
+   if(once(oldLink)&&!result.includes('/opticodds-market-integrity'))result=result.replace(oldLink,newLinks);
+   else if(!once(newLinks)||count(oldLink)!==1)throw new Error('Pilot CTA anchor changed; refusing speculative patch');
  }
  return result;
 }
