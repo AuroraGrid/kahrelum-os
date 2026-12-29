@@ -23,6 +23,8 @@ const { patchPilot, patchArticleMetadata, patchHomepageC7 } = require(path.join(
 const { patchInvestigationOverview, patchInsightsIndex, patchNvidiaDetailPage } = require(path.join(__dirname, 'investigations-text-refresh.cjs'));
 const { syncEditorialSection } = require(path.join(__dirname, 'editorial-discovery.cjs'));
 
+const { patchGlobalPositioning } = require('./global-positioning.cjs');
+
 const SITE = 'kahrelum-public-hosting';
 const INDEXNOW_KEY_FILE = 'dedc67db0c224b1c9a4be1379f7937f5.txt';
 const DOMAIN = 'https://kahrelum.com';
@@ -572,6 +574,9 @@ const RELEASE_PROFILES = {
     ],
     sitemapRoutes: ['/nfl/trades', '/election-challenge'],
     includeHomepage: false,
+  },
+  'global-positioning': {
+    overlayFiles: [], sitemapRoutes: [], includeHomepage: false,
   },
   'site-makeover': {
     overlayFiles: ['site-shell.css', 'site-shell.js', 'digital-id.html', 'pilot.html', 'demo.html'],
@@ -1360,6 +1365,14 @@ async function buildOverlay(live, profileName, readPublic = route => readRc3Publ
     }
   }
 
+  if (profileName === 'global-positioning') {
+    for (const [hostingPath, route] of [['/about.html', '/about'], ['/hasan.html', '/hasan']]) {
+      const current = (await verifiedLiveFile(live, hostingPath, route)).toString('utf8');
+      const output = patchGlobalPositioning(current, route);
+      if (output !== current) addBlob(desired, blobs, hostingPath, Buffer.from(output, 'utf8'));
+    }
+  }
+
   if (profileName === 'pricing-retirement') {
     for (const [hostingPath, route] of [['/index.html', '/'], ['/pilot.html', '/pilot']]) {
       const liveHtml = (await verifiedLiveFile(live, hostingPath, route)).toString('utf8');
@@ -1475,6 +1488,9 @@ async function buildOverlay(live, profileName, readPublic = route => readRc3Publ
   }
 
   const changedPaths = Object.keys(desired).filter((item) => live.fileMap[item] !== desired[item]).sort();
+  if (profileName === 'global-positioning' && changedPaths.some(item => !['/about.html', '/hasan.html'].includes(item))) {
+    fail('Global-positioning release attempted to change an unrelated live Firebase path.');
+  }
   if (profileName === 'selected-forecast-performance-2026') {
     const allowed = new Set([
       ...RELEASE_PROFILES['selected-forecast-performance-2026'].overlayFiles.map(x => '/' + x),
@@ -1776,7 +1792,9 @@ async function verifySurface(origin, expectedApiHashes, profileName = 'full') {
   }
 
   const internal = new Set();
-  const verifiedRoutes = profileName === 'ga4-consent'
+  const verifiedRoutes = profileName === 'global-positioning'
+    ? ['/about', '/hasan']
+    : profileName === 'ga4-consent'
     ? ['/pilot','/intelligence']
     : profileName === 'editorial-discovery'
     ? ['/insights','/investigations']
@@ -1856,6 +1874,9 @@ async function verifySurface(origin, expectedApiHashes, profileName = 'full') {
     const expectedCanonical = DOMAIN + (route === '/' ? '/' : route);
     if (extractCanonical(html) !== expectedCanonical) fail(`Canonical check failed for ${route}.`);
     if (!html.includes('name="viewport"')) fail(`Viewport metadata is missing on ${route}.`);
+    if (profileName === 'global-positioning' && patchGlobalPositioning(html, route) !== html) {
+      fail('Global positioning live/preview copy not published: ' + route);
+    }
     if (profileName === 'editorial-discovery' &&
         (!html.includes('id="editorial-discovery-20261120"') ||
          !html.includes('href="/investigations/anthropic-lobbying-chip-policy"'))) {
