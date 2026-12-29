@@ -11,15 +11,15 @@ KAHRELUM reviews historical AI-assisted decisions for enterprises. It identifies
 
 ## Hasan Raza Kazmi — Founder & Strategic Lead
 
-Hasan Raza Kazmi is an American entrepreneur and the founder of KAHRELUM, an internationally focused AI assurance and intelligence enterprise.
+Hasan Raza Kazmi is the Founder & Strategic Lead of KAHRELUM, an independent AI assurance and research enterprise based in the United States, with a global focus spanning North and South America, Europe, Africa, the Middle East, Asia and Oceania.
 
-With a global business vision, Hasan established operations in both the United States and Pakistan, combining American business perspectives with Pakistan's growing technical expertise to build an internationally competitive enterprise.
+His work focuses on independent review of AI-assisted decisions and evidence-led research, with documented sources, methods and limitations.
 
 Under his leadership, KAHRELUM focuses on independent AI assurance, predictive intelligence, advanced research and evidence-based decision-making for global markets.
 
-**American roots. International operations. Global vision.**
+**Independent assurance. Evidence-led research. Global reach.**
 
-Business is founder-led from Pakistan and provides fixed-scope historical reviews. Labs preserves source-linked research. No certification, live evaluation API or compliance guarantee.
+KAHRELUM Business is founder-led with a global market focus and provides fixed-scope historical reviews. Labs preserves source-linked research. No certification, live evaluation API or compliance guarantee.
 
 ## Selected public work
 
